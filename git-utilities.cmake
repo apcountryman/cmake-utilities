@@ -17,8 +17,8 @@
 
 # Get the path to the nearest Git repository in the source tree.
 #
-# If a Git repository has not been found by the time the search reaches CMAKE_SOURCE_DIR,
-# a fatal error will be reported.
+# If a Git repository has not been found by the time the search reaches the root
+# directory, a fatal error will be reported.
 #
 # SYNOPSIS
 #     get_git_repository_path( <git_repository_path> )
@@ -31,9 +31,9 @@ function( get_git_repository_path git_repository_path )
     set( source_directory "${CMAKE_CURRENT_SOURCE_DIR}" )
     set( repository_path "${source_directory}/.git" )
     while( NOT EXISTS "${repository_path}" )
-        if( source_directory STREQUAL CMAKE_SOURCE_DIR )
+        if( source_directory STREQUAL "/" )
             message( FATAL_ERROR "source tree does not contain a git repository" )
-        endif( source_directory STREQUAL CMAKE_SOURCE_DIR )
+        endif( source_directory STREQUAL "/" )
 
         get_filename_component( source_directory "${source_directory}" DIRECTORY )
         set( repository_path "${source_directory}/.git" )
@@ -54,8 +54,8 @@ endfunction( get_git_repository_path )
 
 # Get the path to the nearest Git repository's HEAD file.
 #
-# If a Git repository has not been found by the time the search reaches CMAKE_SOURCE_DIR,
-# a fatal error will be reported.
+# If a Git repository has not been found by the time the search reaches the root
+# directory, a fatal error will be reported.
 #
 # If the HEAD file does not exist, a fatal error will be reported.
 #
@@ -79,8 +79,8 @@ endfunction( get_git_repository_head_file_path )
 
 # Get the contents of the nearest Git repository's HEAD file.
 #
-# If a Git repository has not been found by the time the search reaches CMAKE_SOURCE_DIR,
-# a fatal error will be reported.
+# If a Git repository has not been found by the time the search reaches the root
+# directory, a fatal error will be reported.
 #
 # If the HEAD file does not exist, a fatal error will be reported.
 #
@@ -102,8 +102,8 @@ endfunction( get_git_repository_head_file_contents )
 
 # Get the state of the nearest Git repository's HEAD.
 #
-# If a Git repository has not been found by the time the search reaches CMAKE_SOURCE_DIR,
-# a fatal error will be reported.
+# If a Git repository has not been found by the time the search reaches the root
+# directory, a fatal error will be reported.
 #
 # If the HEAD file does not exist, a fatal error will be reported.
 #
@@ -128,8 +128,8 @@ endfunction( get_git_repository_head_state )
 
 # Get the path to the nearest Git repository's active branch head file.
 #
-# If a Git repository has not been found by the time the search reaches CMAKE_SOURCE_DIR,
-# a fatal error will be reported.
+# If a Git repository has not been found by the time the search reaches the root
+# directory, a fatal error will be reported.
 #
 # If the HEAD file does not exist, a fatal error will be reported.
 #
@@ -172,8 +172,8 @@ endfunction( get_git_repository_active_branch_head_file_path )
 # CMAKE_CURRENT_SOURCE_DIR to trigger CMake reconfiguration (and associated execution of
 # the command) each time the repository's HEAD changes.
 #
-# If a Git repository has not been found by the time the search reaches CMAKE_SOURCE_DIR,
-# a fatal error will be reported.
+# If a Git repository has not been found by the time the search reaches the root
+# directory, a fatal error will be reported.
 #
 # If the HEAD file does not exist, a fatal error will be reported.
 #
