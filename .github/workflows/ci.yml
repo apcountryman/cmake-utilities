@@ -30,7 +30,7 @@ jobs:
         name: Analyze (shellcheck)
         runs-on: ubuntu-24.04
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - name: Analyze
               shell: bash
               run: ./ci/analyze.sh --analyzer shellcheck
@@ -39,7 +39,7 @@ jobs:
         name: Build
         runs-on: ubuntu-24.04
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - name: Install dependencies
               shell: bash
               run: sudo apt update && sudo apt install lcov plantuml
